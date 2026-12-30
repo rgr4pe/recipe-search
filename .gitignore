@@ -1,0 +1,5 @@
+scratch/
+outputs/
+.venv/
+__pycache__/
+.env

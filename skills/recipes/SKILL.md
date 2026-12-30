@@ -1,0 +1,28 @@
+---
+name: recipes
+description: Find and read recipes in the user's own collection (Mealie) - what to cook with given ingredients, in a given time, for an occasion, or a question about a recipe. Use when the user asks what to cook or eat, looks for a recipe, or asks about one they have.
+allowed-tools: Bash(find-recipes *)
+---
+
+# Recipes
+
+The user's recipes are in Mealie. Two commands:
+
+```
+find-recipes "coconut chicken curry" -n 15 --minutes 45
+find-recipes --read SLUG SLUG
+```
+
+The first searches by meaning and prints name, `[slug]`, total time, tags and
+link. The second prints whole recipes.
+
+1. **Search in English**, whatever language the user writes: the recipes are in
+   English. Name the food, not the wish: for "something cosy", search for stew,
+   soup or braise. Run two or three different searches when the first is thin.
+2. **Read before recommending.** The search only ranks by likeness: it does not
+   exclude. Check ingredients, allergies ("no nuts") and time against the whole
+   recipe, sauces and stocks included.
+3. **Answer** in the user's language with one to three suggestions: name, link,
+   time, why it fits, and what to swap or buy. Nothing that is not in the
+   collection unless the user asks; say so when nothing fits.
+

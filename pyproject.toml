@@ -1,0 +1,31 @@
+[project]
+name = "recipe-search"
+version = "0.1.0"
+description = "Search the recipes in Mealie by words and by meaning"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastembed==0.10.0",
+    "httpx",
+    "numpy",
+    "python-dotenv",
+    "tqdm>=4.70.2",
+    "tyro",
+]
+
+[project.scripts]
+find-recipes = "recipe_search.cli:run"
+find-recipes-web = "recipe_search.web:run"
+import-recipes = "recipe_search.importer:run"
+export-recipes = "recipe_search.export:run"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120

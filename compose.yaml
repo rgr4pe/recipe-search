@@ -1,0 +1,10 @@
+# The search page beside a Mealie you already run. Settings in .env.
+# The page has no login: keep it on a private network or behind a proxy that has one.
+services:
+  recipe-search:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports: ["127.0.0.1:9926:9926"]
+    volumes:
+      - ./outputs:/app/outputs
