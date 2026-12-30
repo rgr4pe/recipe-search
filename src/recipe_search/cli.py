@@ -19,6 +19,8 @@ def show_whole(recipe: dict) -> None:
     print(f"{recipe['description']}\n")
     print("\n".join(f"- {i}" for i in ingredients(recipe)) + "\n")
     print("\n".join(f"{n}. {s['text']}" for n, s in enumerate(recipe["recipeInstructions"], 1)) + "\n")
+    for note in recipe.get("notes") or []:
+        print(f"## {note['title']}\n{note['text']}\n")
 
 
 def main(

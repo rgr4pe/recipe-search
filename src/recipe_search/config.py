@@ -18,11 +18,12 @@ OUTPUTS.mkdir(parents=True, exist_ok=True)
 INDEX = OUTPUTS / "index.npz"
 MODELS = REPO / "outputs/models"
 
-# import-recipes: a site's sitemap, and what the links to its recipes start with
-SITEMAP = os.environ.get("IMPORT_SITEMAP", "")
-SITEMAP_PREFIX = os.environ.get("IMPORT_PREFIX", "")
+SITES = REPO / "sites"  # what import-recipes knows about each site
 IMPORTED = OUTPUTS / "imported.txt"  # every link ever imported
 MAX_FAILURES_IN_A_ROW = 5
+# headings of the parts of a page that are kept as notes, unless its site has its own
+NOTE_HEADINGS = ["note", "notes", "tips", "faq", "faqs", "frequently asked questions", "storage", "how to store"]
+NOTE_HEADINGS += ["substitutions", "variations"]
 
 MODEL = "BAAI/bge-small-en-v1.5"
 SHOWN = 10

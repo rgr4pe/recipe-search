@@ -28,9 +28,11 @@ find-recipes --read baked-salmon-with-dill-potatoes
 find-recipes-web         # the page, on http://127.0.0.1:9926
 ```
 
-**Fill Mealie.** `import-recipes LINK ...` adds recipe pages from any site Mealie can read. With a sitemap in `.env` it
-adds a whole site, two seconds between pages, and a second run adds only what is new. `export-recipes FOLDER` writes every
-recipe to a JSON file. Recipes you import belong to whoever wrote them: keep them, and the export, to yourself.
+**Fill Mealie.** `import-recipes LINK ...` adds recipe pages from any site Mealie can read, with the tips, notes and FAQs
+around the recipe. For a whole site, describe it in `sites/NAME.yaml`, which git ignores (`sites/site.yaml.example`):
+`import-recipes` then adds what is new there, two seconds between pages. `import-recipes --notes` adds notes to recipes
+that are in Mealie without any, and `export-recipes FOLDER` writes every recipe to a JSON file. Recipes you import belong
+to whoever wrote them: keep them, and the export, to yourself.
 
 Or as a container, with the same `.env`: `docker compose up -d`.
 
@@ -74,7 +76,8 @@ model. The table is from one collection, whose recipes are not included here.
 
 | Path | What |
 |---|---|
-| `src/recipe_search/` | `mealie` reads the recipes, `ranking` scores them, `search` keeps the index, `cli` and `web` show the answer, `importer` and `export` fill Mealie and copy it out |
+| `src/recipe_search/` | `mealie` reads the recipes, `ranking` scores them, `search` keeps the index, `cli` and `web` show the answer, `importer`, `sites`, `notes` and `export` fill Mealie and copy it out |
+| `sites/` | What the importer knows about a site, private to you |
 | `demo/` | Sample recipes and a stand-in for Mealie |
 | `skills/recipes/` | The skill for Claude Code |
 | `experiments/` | The comparison above |

@@ -3,3 +3,6 @@ outputs/
 .venv/
 __pycache__/
 .env
+
+# What you import from is your own business (sites/site.yaml.example)
+sites/*.yaml

@@ -1,0 +1,18 @@
+# One file per site you import from: copy to sites/NAME.yaml. Git ignores those.
+# Links given by hand work without a file, from any site Mealie can read.
+
+# What the links to its recipes start with.
+recipes: https://example.com/recipes/
+
+# The rest is optional.
+
+# Where all of them are listed, for import-recipes without links.
+sitemap: https://example.com/sitemap.xml
+
+# Headings on the page whose text is kept as notes, for another language or
+# layout. These replace the usual ones: notes, tips, FAQs, storage and so on.
+notes: [tips, oppbevaring]
+
+# Which of the page's keywords become tags, as a regular expression for the
+# whole keyword. This one keeps "Comfort Food" and drops "easy dinner recipe".
+tags: "[A-Z]\\S*( [A-Z]\\S*)*"
