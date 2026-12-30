@@ -38,10 +38,11 @@ def mealie(tmp_path, monkeypatch):
 def test_only_new_and_changed_recipes_are_embedded(mealie):
     mealie.recipes |= {"soup": recipe("soup"), "pie": recipe("pie")}
     s.search(mealie, Model(), "soup")
-    mealie.recipes |= {"pie": recipe("pie", updated="2"), "stew": recipe("stew")}
+    changed = recipe("pie", updated="2") | {"description": "With leek."}
+    mealie.recipes |= {"soup": recipe("soup", updated="2"), "pie": changed, "stew": recipe("stew")}
     model = Model()
     s.search(mealie, model, "soup")
-    assert len(model.embedded) == 3  # pie, stew and the question
+    assert len(model.embedded) == 3  # pie, stew and the question; soup was edited, but not in what is searched
 
 
 def test_a_deleted_recipe_is_gone(mealie):

@@ -11,6 +11,7 @@ load_dotenv(REPO / ".env")
 MEALIE = os.environ.get("MEALIE_URL", "http://127.0.0.1:9925").rstrip("/")
 SITE = os.environ.get("MEALIE_SITE", MEALIE).rstrip("/")  # Mealie as the reader's browser reaches it
 GROUP = os.environ.get("MEALIE_GROUP", "home")  # in Mealie's links: /g/<group>/r/<recipe>
+SHOPPING_LIST = os.environ.get("MEALIE_SHOPPING_LIST", "Shopping")
 WEB = (os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", "9926")))
 
 OUTPUTS = Path(os.environ.get("DATA_DIR", REPO / "outputs"))

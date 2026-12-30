@@ -37,17 +37,20 @@ def refresh(mealie: httpx.Client, model: TextEmbedding, recipes: list[dict]) -> 
     """The recipes' texts and vectors, in their order; embeds only what changed since the last search."""
     index = load_index()
     stale = [r for r in recipes if r["slug"] not in index or index[r["slug"]][0] != r["updatedAt"]]
-    if stale:
-        print(f"[recipes] indexing {len(stale)} new or changed", flush=True)
-        texts = [as_text(whole_recipe(mealie, r["slug"])) for r in stale]
-        index |= {r["slug"]: (r["updatedAt"], t, v) for r, t, v in zip(stale, texts, embed(model, texts), strict=True)}
+    texts = {r["slug"]: as_text(whole_recipe(mealie, r["slug"])) for r in stale}
+    known = {slug: index[slug][2] for slug, text in texts.items() if slug in index and index[slug][1] == text}
+    new = [slug for slug in texts if slug not in known]  # an edit of the notes, say, leaves the text as it was
+    if new:
+        print(f"[recipes] indexing {len(new)} new or changed", flush=True)
+        known |= dict(zip(new, embed(model, [texts[slug] for slug in new]), strict=True))
+    index |= {r["slug"]: (r["updatedAt"], texts[r["slug"]], known[r["slug"]]) for r in stale}
     slugs = [r["slug"] for r in recipes]
-    updated, texts, vectors = zip(*(index[s] for s in slugs), strict=True)
+    updated, all_texts, vectors = zip(*(index[s] for s in slugs), strict=True)
     if stale or len(index) != len(recipes):
         part = INDEX.with_name("index.part.npz")
-        np.savez(part, model=MODEL, slugs=slugs, updated=updated, texts=texts, vectors=np.array(vectors))
+        np.savez(part, model=MODEL, slugs=slugs, updated=updated, texts=all_texts, vectors=np.array(vectors))
         part.replace(INDEX)
-    return list(texts), np.array(vectors)
+    return list(all_texts), np.array(vectors)
 
 
 def search(mealie: httpx.Client, model: TextEmbedding, query: str, limit: int | None = None) -> list[dict]:

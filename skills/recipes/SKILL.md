@@ -1,7 +1,7 @@
 ---
 name: recipes
-description: Find and read recipes in the user's own collection (Mealie) - what to cook with given ingredients, in a given time, for an occasion, or a question about a recipe. Use when the user asks what to cook or eat, looks for a recipe, or asks about one they have.
-allowed-tools: Bash(find-recipes *)
+description: Find and read recipes in the user's own collection (Mealie) - what to cook with given ingredients, in a given time, for an occasion, or a question about a recipe - and put ingredients on the shopping list. Use when the user asks what to cook or eat, looks for a recipe, asks about one they have, or wants to shop for one.
+allowed-tools: Bash(find-recipes *), Bash(shopping-list), Bash(shopping-list *)
 ---
 
 # Recipes
@@ -26,4 +26,10 @@ nutrition per serving.
 3. **Answer** in the user's language with one to three suggestions: name, link,
    time, why it fits, and what to swap or buy. Nothing that is not in the
    collection unless the user asks; say so when nothing fits.
+4. **Shopping, only when asked.** `shopping-list` shows what is left to buy,
+   `shopping-list "2 onions" "400 g salmon"` adds to it. Read the recipe, scale
+   it to the people eating, write what to buy in the user's language and in
+   amounts a shop sells, and add up what several dishes share. Leave out water,
+   salt, pepper and oil, and say that you did. It cannot remove anything: that
+   is done in Mealie.
 

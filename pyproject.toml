@@ -21,6 +21,7 @@ find-recipes = "recipe_search.cli:run"
 find-recipes-web = "recipe_search.web:run"
 import-recipes = "recipe_search.importer:run"
 export-recipes = "recipe_search.export:run"
+shopping-list = "recipe_search.shopping:run"
 
 [dependency-groups]
 dev = ["pytest"]

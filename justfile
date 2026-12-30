@@ -2,7 +2,7 @@
 default:
     @just --list
 
-# Put find-recipes, find-recipes-web, import-recipes and export-recipes on the PATH, running from this checkout
+# Put find-recipes, find-recipes-web, import-recipes, export-recipes and shopping-list on the PATH, running from this checkout
 install:
     uv tool install --force --editable .
 

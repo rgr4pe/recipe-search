@@ -40,7 +40,8 @@ The page has no login. Keep it on a private network, or behind a proxy that has 
 
 **With an agent.** `just install-skill` gives [Claude Code](https://code.claude.com) the search as a skill. "What can I
 cook tonight with chicken and coconut, in an hour, without nuts?" then becomes a few searches, a reading of the
-candidates' whole ingredient lists, and an answer with links, in the language of the question. An ingredient list does
+candidates' whole ingredient lists, and an answer with links, in the language of the question. "Put it on the shopping
+list, for four" adds what to buy to the list in Mealie (`shopping-list` in a terminal). An ingredient list does
 not say what is in a stock cube: check labels for allergies.
 
 ## How it works
