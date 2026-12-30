@@ -5,7 +5,7 @@ from typing import Annotated
 import tyro
 
 from recipe_search.config import SHOWN
-from recipe_search.mealie import connect, ingredients, link, minutes, tags, whole_recipe
+from recipe_search.mealie import connect, ingredients, link, minutes, nutrition, tags, whole_recipe
 from recipe_search.search import load_model, search
 
 
@@ -16,6 +16,8 @@ def show(recipe: dict) -> None:
 def show_whole(recipe: dict) -> None:
     print(f"# {recipe['name']}\n{link(recipe)}")
     print(f"Serves {recipe['recipeServings'] or recipe['recipeYield'] or '?'}, {minutes(recipe) or '?'} min")
+    if nutrition(recipe):
+        print(f"Per serving: {nutrition(recipe)}")
     print(f"{recipe['description']}\n")
     print("\n".join(f"- {i}" for i in ingredients(recipe)) + "\n")
     print("\n".join(f"{n}. {s['text']}" for n, s in enumerate(recipe["recipeInstructions"], 1)) + "\n")

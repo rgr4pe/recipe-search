@@ -31,6 +31,17 @@ def tags(recipe: dict) -> str:
     return ", ".join(t["name"] for t in recipe["tags"])
 
 
+NUTRITION = [("calories", "kcal", ""), ("proteinContent", "g", "protein"), ("carbohydrateContent", "g", "carbohydrate")]
+NUTRITION += [("sugarContent", "g", "sugar"), ("fatContent", "g", "fat"), ("saturatedFatContent", "g", "saturated fat")]
+NUTRITION += [("fiberContent", "g", "fibre"), ("sodiumContent", "mg", "sodium")]
+
+
+def nutrition(recipe: dict) -> str:
+    """Per serving, as far as the page gave it."""
+    values = recipe.get("nutrition") or {}
+    return ", ".join(f"{values[key]} {unit} {name}".strip() for key, unit, name in NUTRITION if values.get(key))
+
+
 def link(recipe: dict) -> str:
     return f"{SITE}/g/{GROUP}/r/{recipe['slug']}"
 

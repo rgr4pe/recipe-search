@@ -14,7 +14,8 @@ find-recipes --read SLUG SLUG
 ```
 
 The first searches by meaning and prints name, `[slug]`, total time, tags and
-link. The second prints whole recipes.
+link. The second prints whole recipes, with their notes and the estimated
+nutrition per serving.
 
 1. **Search in English**, whatever language the user writes: the recipes are in
    English. Name the food, not the wish: for "something cosy", search for stew,
